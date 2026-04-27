@@ -93,7 +93,7 @@ This project builds an end-to-end data pipeline and AI-powered dashboard to anal
 
 ## 🔗 Live Dashboard
 
-👉 https://rhodes-homebuilder-dashboard-vpwgfmzxwlzkfn6cyyco7s.streamlit.app/<img width="1092" height="38" alt="image" src="https://github.com/user-attachments/assets/b49b7ad2-6e1b-43ac-b6f0-0c686cd697b9" />
+👉 https://rhodes-homebuilder-dashboard-vpwgfmzxwlzkfn6cyyco7s.streamlit.app/
 
 
 ## 👩‍💻 Author
