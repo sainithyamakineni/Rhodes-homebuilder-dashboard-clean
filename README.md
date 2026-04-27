@@ -93,18 +93,8 @@ This project builds an end-to-end data pipeline and AI-powered dashboard to anal
 
 ## 🔗 Live Dashboard
 
-👉 [Add your Streamlit URL here]
+👉 https://rhodes-homebuilder-dashboard-vpwgfmzxwlzkfn6cyyco7s.streamlit.app/<img width="1092" height="38" alt="image" src="https://github.com/user-attachments/assets/b49b7ad2-6e1b-43ac-b6f0-0c686cd697b9" />
 
----
-
-## 🎥 Screen Recording
-
-This submission includes a walkthrough covering:
-- Snowflake schema design
-- dbt model structure
-- Transformation logic explanation
-
----
 
 ## 👩‍💻 Author
 
