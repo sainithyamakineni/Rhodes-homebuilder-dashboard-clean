@@ -186,7 +186,51 @@ with tab3:
     st.dataframe(consultant_perf, use_container_width=True)
 
 with tab4:
-    st.subheader("AI-Style Auto Insights")
+    st.subheader("AI-Powered Insights (Snowflake Cortex)")
+
+    # Prepare summary stats
+    total_revenue = filtered["contract_price"].sum()
+    cancel_rate = filtered["cancellation_flag"].mean()
+    avg_days = filtered["days_to_close"].mean()
+
+    # Create prompt
+    prompt = f"""
+    You are a business analyst.
+    
+    Analyze the following homebuilder sales data:
+    
+    Total Revenue: {total_revenue}
+    Cancellation Rate: {cancel_rate:.2f}
+    Average Days to Close: {avg_days:.1f}
+    
+    Provide 3 concise business insights and 1 recommendation.
+    """
+
+    # Connect to Snowflake
+    conn = snowflake.connector.connect(
+        user=st.secrets["snowflake"]["user"],
+        password=st.secrets["snowflake"]["password"],
+        account=st.secrets["snowflake"]["account"],
+        warehouse=st.secrets["snowflake"]["warehouse"],
+        database=st.secrets["snowflake"]["database"],
+        schema=st.secrets["snowflake"]["schema"],
+        role=st.secrets["snowflake"]["role"],
+    )
+
+    # Run Cortex AI
+    query = f"""
+    SELECT SNOWFLAKE.CORTEX.COMPLETE(
+        'mistral-large',
+        $$ {prompt} $$
+    ) AS AI_RESPONSE
+    """
+
+    ai_result = pd.read_sql(query, conn)
+    conn.close()
+
+    # Display output
+    st.caption("AI-generated insights based on real-time data using Snowflake Cortex")
+    st.write(ai_result.iloc[0, 0])
 
     region_perf = filtered.groupby(["region", "regional_manager"], as_index=False).agg(
         revenue=("contract_price", "sum"),
