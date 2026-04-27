@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: RHODES_HOME_BUILDER_DB
+    schema: RAW
+    tables:
+      - name: HOME_BUILDER_SALES_RAW
+      - name: REGIONAL_MANAGER_LOOKUP_RAW
